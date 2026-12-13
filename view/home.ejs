@@ -1,0 +1,68 @@
+
+<%- include("layout/header") %>
+<%- include("layout/navbar") %>
+
+<div class="container mt-5">
+
+    <div class="home-banner text-center">
+
+        <h1 class="fw-bold">
+            Welcome to Task Management System
+        </h1>
+
+        <p class="lead mt-3">
+            Organize your work, manage your tasks and
+            track your team's progress easily.
+        </p>
+
+    </div>
+
+    <div class="row mt-5 g-4">
+
+        <div class="col-md-6">
+
+            <div class="card feature-card h-100">
+                <div class="card-body text-center">
+
+                    <h4>Add Tasks</h4>
+
+                    <p class="text-muted">
+                        Create new tasks with title, description,
+                        team members and assignment date.
+                    </p>
+
+                    <a href="/add-task" class="btn btn-primary">
+                        Add Task
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card feature-card h-100">
+                <div class="card-body text-center">
+
+                    <h4>View Tasks</h4>
+
+                    <p class="text-muted">
+                        View all your tasks and check their
+                        assignment and completion dates.
+                    </p>
+
+                    <a href="/view-task" class="btn btn-primary">
+                        View Tasks
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include("layout/footer") %>

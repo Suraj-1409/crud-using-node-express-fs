@@ -1,0 +1,108 @@
+
+<%- include("../layout/header") %>
+<%- include("../layout/navbar") %>
+
+<div class="container mt-5">
+
+    <div class="form-container">
+
+        <div class="text-center mb-4">
+
+            <h2 class="fw-bold">Edit Task</h2>
+
+            <p class="text-muted">
+                Update your existing task details.
+            </p>
+
+        </div>
+
+        <form action="/update/<%= task.id %>" method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Task Title
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       value="<%= task.title %>"
+                       readonly>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea name="description"
+                          class="form-control"
+                          rows="4"
+                          required><%= task.description %></textarea>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Number of Team Members
+                </label>
+
+                <input type="number"
+                       name="teamMembers"
+                       class="form-control"
+                       min="1"
+                       step="1"
+                       value="<%= task.teamMembers %>"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Assignment Date
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       value="<%= task.assignmentDate %>"
+                       readonly>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Completion Date
+                </label>
+
+                <input type="date"
+                       name="completionDate"
+                       class="form-control"
+                       value="<%= task.completionDate || '' %>"
+                       required>
+
+            </div>
+
+            <div class="d-flex justify-content-between">
+
+                <a href="/view-task" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<%- include("../layout/footer") %>

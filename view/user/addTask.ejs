@@ -1,0 +1,98 @@
+
+<%- include("../layout/header") %>
+<%- include("../layout/navbar") %>
+
+<div class="container mt-5">
+
+    <div class="form-container">
+
+        <div class="text-center mb-4">
+
+            <h2 class="fw-bold">Add New Task</h2>
+
+            <p class="text-muted">
+                Fill in the details to create a new task.
+            </p>
+
+        </div>
+
+        <form action="/task-data" method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Task Title
+                </label>
+
+                <input type="text"
+                       name="title"
+                      class="form-control <%= duplicateTitle ? 'is-invalid' : '' %>"
+                    placeholder="<%= duplicateTitle ? 
+                    'Same title is not allowed. Please enter another title.' :
+                     'Enter task title' %>"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea name="description"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Enter task description"
+                          required></textarea>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Number of Team Members
+                </label>
+
+                <input type="number"
+                       name="teamMembers"
+                       class="form-control"
+                       min="1"
+                       step="1"
+                       placeholder="Enter number of team members"
+                       required>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Assignment Date
+                </label>
+
+                <input type="date"
+                       name="assignmentDate"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <div class="d-flex justify-content-between">
+
+                <a href="/view-task" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<%- include("../layout/footer") %>

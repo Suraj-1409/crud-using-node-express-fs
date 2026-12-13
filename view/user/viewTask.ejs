@@ -1,0 +1,140 @@
+
+<%- include("../layout/header") %>
+<%- include("../layout/navbar") %>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">All Tasks</h2>
+            <p class="text-muted">
+                View and manage your tasks.
+            </p>
+        </div>
+
+        <a href="/add-task" class="btn btn-primary">
+            + Add New Task
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Task Details</h5>
+        </div>
+
+        <div class="card-body">
+
+            <% if (tasks.length === 0) { %>
+
+                <div class="text-center py-5">
+
+                    <h5>No Tasks Found!</h5>
+
+                    <p class="text-muted">
+                        Please add your first task.
+                    </p>
+
+                    <a href="/add-task" class="btn btn-primary">
+                        Add New Task
+                    </a>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-primary">
+
+                            <tr>
+                                <th>SL No.</th>
+                                <th>Task Title</th>
+                                <th>Description</th>
+                                <th>Team Members</th>
+                                <th>Assignment Date</th>
+                                <th>Completion Date</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% tasks.forEach((task, index) => { %>
+
+                                <tr>
+
+                                    <td><%= index + 1 %></td>
+
+                                    <td class="fw-semibold">
+                                        <%= task.title %>
+                                    </td>
+
+                                    <td>
+                                        <%= task.description %>
+                                    </td>
+
+                                    <td class="text-center">
+                                        <%= task.teamMembers %>
+                                    </td>
+
+                                    <td>
+                                        <%= task.assignmentDate %>
+                                    </td>
+
+                                    <td>
+
+                                        <% if (task.completionDate) { %>
+
+                                            <span class="badge bg-success">
+                                                <%= task.completionDate %>
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+
+                                        <% } %>
+
+                                    </td>
+
+                                    <td class="text-nowrap">
+
+                                        <a href="/edit/<%= task.id %>"
+                                           class="btn btn-warning btn-sm">
+                                            Edit
+                                        </a>
+
+                                        <a href="/delete/<%= task.id %>"
+                                           class="btn btn-danger btn-sm">
+                                            Delete
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include("../layout/footer") %>
